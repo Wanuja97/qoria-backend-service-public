@@ -1,0 +1,74 @@
+#!/bin/bash
+
+echo "🧪 Running Dashboard Service Unit Tests"
+echo "======================================"
+
+# Set test environment variables
+export GO_ENV=test
+
+# Install required dependencies if not present
+echo "📦 Checking dependencies..."
+go mod tidy
+
+# Create simple test structure
+mkdir -p coverage
+
+echo ""
+echo "🔬 Running individual tests..."
+
+# Run specific test
+echo "Running TestGetCountryRevenue_WithoutFilter_Success..."
+go test ./services -run TestGetCountryRevenue_WithoutFilter_Success -v
+
+echo ""
+echo "Running TestGetCountryRevenue_WithCountryFilter_Success..."
+go test ./services -run TestGetCountryRevenue_WithCountryFilter_Success -v
+
+echo ""
+echo "Running TestGetCountryRevenue_Pagination..."
+go test ./services -run TestGetCountryRevenue_Pagination -v
+
+echo ""
+echo "Running TestGetCountryRevenue_EmptyResult..."
+go test ./services -run TestGetCountryRevenue_EmptyResult -v
+
+echo ""
+echo "Running TestGetCountryRevenue_DatabaseError..."
+go test ./services -run TestGetCountryRevenue_DatabaseError -v
+
+echo ""
+echo "📊 Running all GetCountryRevenue tests with coverage..."
+go test ./services -run TestGetCountryRevenue -cover -v \
+    -coverprofile=coverage/dashboard_service.out
+
+# Generate coverage report if coverage file exists
+if [ -f "coverage/dashboard_service.out" ]; then
+    echo ""
+    echo "📈 Generating coverage report..."
+    go tool cover -html=coverage/dashboard_service.out -o coverage/dashboard_service.html
+    
+    echo "📋 Coverage Summary:"
+    go tool cover -func=coverage/dashboard_service.out | grep "GetCountryRevenue"
+    
+    echo ""
+    echo "🎯 Total Coverage:"
+    go tool cover -func=coverage/dashboard_service.out | grep "total:"
+    
+    echo ""
+    echo "📄 Coverage report: coverage/dashboard_service.html"
+fi
+
+echo ""
+echo "🚀 Running benchmark test..."
+go test ./services -run BenchmarkGetCountryRevenue -bench=. -benchmem
+
+echo ""
+echo "✅ All tests completed!"
+
+# Quick commands reference
+echo ""
+echo "📝 Quick Test Commands:"
+echo "  Single test:     go test ./services -run TestGetCountryRevenue_WithoutFilter_Success -v"
+echo "  All GetCountryRevenue: go test ./services -run TestGetCountryRevenue -v"
+echo "  With coverage:   go test ./services -run TestGetCountryRevenue -cover -v"
+echo "  Benchmark:       go test ./services -bench BenchmarkGetCountryRevenue -benchmem"

@@ -1,0 +1,35 @@
+# Install the required test dependencies
+echo "Installing test dependencies..."
+
+go get github.com/stretchr/testify/assert@latest
+go get github.com/DATA-DOG/go-sqlmock@latest
+go get gorm.io/driver/postgres@latest
+go get gorm.io/gorm@latest
+
+echo "Dependencies installed!"
+
+# Make sure your go.mod includes these:
+# github.com/stretchr/testify v1.8.4
+# github.com/DATA-DOG/go-sqlmock v1.5.0
+# gorm.io/gorm v1.25.5
+# gorm.io/driver/postgres v1.5.4
+
+echo "Running go mod tidy..."
+go mod tidy
+
+echo "Setup complete!"
+
+# Create the necessary directories
+mkdir -p coverage
+
+# Make the test script executable
+chmod +x run_tests.sh
+
+echo ""
+echo "✅ Ready to run tests!"
+echo ""
+echo "Quick test commands:"
+echo "  ./run_tests.sh                    # Run all tests with coverage"
+echo "  go test ./services -v             # Run all service tests"
+echo "  go test ./services -run TestGetCountryRevenue_WithoutFilter_Success -v"
+echo ""
