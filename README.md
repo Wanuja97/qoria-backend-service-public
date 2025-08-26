@@ -54,7 +54,27 @@ go run main.go
 ### Step 5: Load CSV Data
 To load the CSV data into the database:
 1. Import the provided Postman collection
-2. Execute the `manual etl trigger` endpoint to initiate the ETL process
+2. Place the csv file inside the `/etl/csv` folder.
+3. Execute the `manual etl trigger` endpoint through postman to manually initiate the ETL process
+
+### Step 6: Create User Account
+After setting up the environment:
+
+1. Use the signup endpoint to create a new user account
+2. Note down the authentication credentials for frontend access
+
+### Step7: Frontend Setup
+Set up the frontend application:
+
+1. Navigate to the frontend repository
+2. Follow the guidelines provided in the frontend repo documentation
+3. Configure the frontend to connect to your backend API
+
+### Step 8: Dashboard Access
+After completing the frontend setup:
+
+1. Login to the dashboard using the credentials created in Step 6
+2. Access all application features through the web interface
 
 ## Project Structure
 
@@ -155,13 +175,6 @@ Ensure the following variables are properly configured in your `app.env` file:
 3. **Dependency Issues**
    - Run `go mod tidy` to resolve module dependencies
    - Check Go version compatibility
-
-## Contributing
-
-1. Follow the existing project structure
-2. Add tests for new features
-3. Update documentation as needed
-4. Ensure code follows Go best practices
 
 ## Support
 
